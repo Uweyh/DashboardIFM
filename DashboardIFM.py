@@ -23,9 +23,6 @@ df = df.set_index("date").sort_index()
 row_start = df.loc[START_DATE]
 row_end = df.loc[END_DATE]
 
-# ==========================================================
-# 1. TAJUK UTAMA, SUMBER DATA & TARIKH
-# ==========================================================
 st.title("Malaysian Government Securities (MGS) Yield Curve Dashboard")
 st.info(
     f"**Data Source:** Bank Negara Malaysia (BNM) — {DATA_SOURCE_URL} (daily)  \n"
@@ -33,9 +30,6 @@ st.info(
     f"**Clean Trading Days:** {len(df)}"
 )
 
-# ==========================================================
-# 2. DISPLAY DATA (KPI CARDS & JADUAL YIELD)
-# ==========================================================
 st.subheader("Data Summary (1 Dec 2025 vs 30 Nov 2026)")
 
 slope_start_bps = (row_start["10y"] - row_start["3y"]) * 100.0
@@ -58,9 +52,21 @@ st.dataframe(comparison_df, hide_index=True, use_container_width=True)
 
 st.divider()
 
-# ==========================================================
-# 3. GRAF YANG SOALAN INGINKAN
-# ==========================================================
+st.set_page_config(page_title="Dashboard Data MGS", layout="wide")
+
+st.title("Dashboard Analisis Hasil MGS")
+
+file_path = "cleaned_mgs_data.csv"  
+df_mgs = pd.read_csv(file_path)
+
+st.subheader("Data Lengkap (Cleaned CSV)")
+st.dataframe(
+    df_mgs,
+    use_container_width=True,  
+    height=400,                
+    hide_index=True           
+)
+
 st.subheader("Yield Curve & Time Series Charts")
 
 available_dates = df.index.to_pydatetime().tolist()
@@ -74,7 +80,6 @@ selected_dt = st.selectbox(
 selected_ts = pd.Timestamp(selected_dt)
 row_sel = df.loc[selected_ts]
 
-# Graf 1: Yield Curve (3Y, 5Y, 7Y, 10Y)
 x_labels = [TENOR_LABELS[t] for t in TENORS]
 fig_curve = go.Figure()
 fig_curve.add_trace(
@@ -104,7 +109,6 @@ fig_curve.update_layout(
     template="plotly_white",
 )
 
-# Graf 2: Time Series (3Y & 10Y)
 fig_ts = go.Figure()
 fig_ts.add_trace(go.Scatter(x=df.index, y=df["3y"], mode="lines", name="3-Year MGS"))
 fig_ts.add_trace(go.Scatter(x=df.index, y=df["10y"], mode="lines", name="10-Year MGS"))
