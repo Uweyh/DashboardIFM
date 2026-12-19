@@ -52,19 +52,19 @@ st.dataframe(comparison_df, hide_index=True, use_container_width=True)
 
 st.divider()
 
-st.set_page_config(page_title="Dashboard Data MGS", layout="wide")
+st.set_page_config(page_title="MGS Data Dashboard", layout="wide")
 
-st.title("Dashboard Analisis Hasil MGS")
+st.title("MGS Yield Analysis Dashboard")
 
-file_path = "cleaned_mgs_data.csv"  
+file_path = "mgs_yields_clean.csv"  
 df_mgs = pd.read_csv(file_path)
 
-st.subheader("Data Lengkap (Cleaned CSV)")
+st.subheader("Complete Cleaned Data (CSV)")
 st.dataframe(
     df_mgs,
     use_container_width=True,  
     height=400,                
-    hide_index=True           
+    hide_index=True            
 )
 
 st.subheader("Yield Curve & Time Series Charts")
